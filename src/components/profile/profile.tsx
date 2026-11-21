@@ -172,8 +172,8 @@ function Profile(props) {
                             <p>Возраст: {profile?.age}</p>
                         </div>
                         <div className={css.additional_info}>
-                            <p>Город: {profile?.city?.name}</p>
-                            <p>Университет: {profile?.university?.name}</p>
+                            <p>Город: {profile?.city}</p>
+                            <p>Университет: {profile?.university}</p>
                         </div>
                     </div>
                 </div>

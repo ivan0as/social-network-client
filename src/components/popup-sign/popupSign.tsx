@@ -1,9 +1,8 @@
 import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ICity, IUniversity, IUser } from '../../types/types';
+import { IUser } from '../../types/types';
 import { request } from '../../requests';
 import { UserContext } from '../../context';
-import Loading from '../loading/loading';
 import css from './popupSign.module.css'
 
 function PopupSign() {
@@ -19,12 +18,6 @@ function PopupSign() {
 
   const [registrationSwither, setRegistrationSwither] = useState(false)
 
-  const [loading, setLoading] = useState(false)
-
-  const [cities, setCities] = useState<ICity[] | null>()
-
-  const [universities, setUniversities] = useState<IUniversity[] | null>()
-
   const [login, setLogin] = useState<IUser>({
     login: '',
     password: ''
@@ -35,51 +28,14 @@ function PopupSign() {
     password: '',
     name: '',
     age: undefined,
-    cityId: undefined,
-    universityId: undefined,
+    city: '',
+    university: '',
     img: ''
   })
 
   const buttonSwitch = () => {
     setRegistrationSwither(!registrationSwither)
   }
-
-  useEffect(() => {
-    const method = 'get'
-    
-    let url = 'city'
-    
-    let option = {
-        method: method,
-        url: url
-    }
-
-    request(option).then (responseData => {
-      setCities(responseData.data)
-    }).catch(error => {
-      alert(error.response.data.message)
-    })
-
-    url = 'university'
-    
-    option = {
-        method: method,
-        url: url
-    }
-
-    request(option).then (responseData => {
-      setUniversities(responseData.data)
-    }).catch(error => {
-      alert(error.response.data.message)
-    })
-
-  }, [])
-
-  useEffect(() => {
-    if (cities && universities) {
-      setLoading(true)
-    }
-  }, [cities, universities])
 
   const handleChangeLogin = (event) => {
     const fieldName = event.target.name
@@ -162,50 +118,25 @@ function PopupSign() {
   return (
     <div className={css.main}>
      <div className={css.main_content}>
-      {loading
-        ? <>
-            {!registrationSwither
-              ? <form className={css.form} onSubmit={loginSubmit}>
-                  <label>Логин<input name="login" value={login?.login} onChange={handleChangeLogin}/></label>
-                  <label>Пароль<input type="password" name="password" value={login?.password} onChange={handleChangeLogin}/></label>
-                  <button type='submit' className={`${css.btn} ${css.btn_type}`}>Войти</button>
-                  <button className={css.btn} onClick={buttonSwitch}>Регистрация</button>
-                </form>
-              : <form className={css.form} onSubmit={registrationSubmit}>
-                  <label>Логин<input name='login' value={registration.login} onChange={handleChangeRegistration}/></label>
-                  <label>Пароль<input type="password" name='password' value={registration.password} onChange={handleChangeRegistration}/></label>
-                  <label>Имя<input  name='name' value={registration.name} onChange={handleChangeRegistration}/></label>
-                  <label>Возраст<input  name='age' value={registration.age} onChange={handleChangeRegistration}/></label>
-                  <label>Город<select name='cityId' value={registration.cityId} onChange={handleChangeRegistration}>
-                    <option key={0} value={undefined}>{null}</option>
-                    {cities
-                      ? <>
-                          {cities.map(city => {
-                                return <option key={city.id} value={city.id}>{city.name}</option>
-                          })}
-                        </>
-                      : null
-                    }
-                  </select></label>
-                  <label>Университет<select name='universityId' value={registration.universityId} onChange={handleChangeRegistration}>
-                    <option key={0} value={undefined}>{null}</option>
-                    {universities
-                      ? <>
-                          {universities.map(university => {
-                                return <option key={university.id} value={university.id}>{university.name}</option>
-                          })}
-                        </>
-                      : null
-                    }
-                  </select></label>
-                  <label className={css.input_file}>Фото пользователя<input type="file" accept="image/*" name={'img'} onChange={selectFile}/><span>Выберите файл</span></label>
-                  <button type='submit' className={`${css.btn} ${css.btn_type}`}>Зарегистрироваться</button>
-                  <button className={css.btn} onClick={buttonSwitch}>Авторизация</button>
-                </form>
-            }
-          </>
-        : <div className={css.loading}><Loading /></div>
-      }
+      {!registrationSwither
+        ? <form className={css.form} onSubmit={loginSubmit}>
+            <label>Логин<input name="login" value={login?.login} onChange={handleChangeLogin}/></label>
+            <label>Пароль<input type="password" name="password" value={login?.password} onChange={handleChangeLogin}/></label>
+            <button type='submit' className={`${css.btn} ${css.btn_type}`}>Войти</button>
+            <button className={css.btn} onClick={buttonSwitch}>Регистрация</button>
+          </form>
+        : <form className={css.form} onSubmit={registrationSubmit}>
+            <label>Логин<input name='login' value={registration.login} onChange={handleChangeRegistration}/></label>
+            <label>Пароль<input type="password" name='password' value={registration.password} onChange={handleChangeRegistration}/></label>
+            <label>Имя<input  name='name' value={registration.name} onChange={handleChangeRegistration}/></label>
+            <label>Возраст<input  name='age' value={registration.age} onChange={handleChangeRegistration}/></label>
+            <label>Город<input  name='city' value={registration.city} onChange={handleChangeRegistration}/></label>
+            <label>Университет<input  name='university' value={registration.university} onChange={handleChangeRegistration}/></label>
+            <label className={css.input_file}>Фото пользователя<input type="file" accept="image/*" name={'img'} onChange={selectFile}/><span>Выберите файл</span></label>
+            <button type='submit' className={`${css.btn} ${css.btn_type}`}>Зарегистрироваться</button>
+            <button className={css.btn} onClick={buttonSwitch}>Авторизация</button>
+          </form>
+        }
       
      </div>
     </div>

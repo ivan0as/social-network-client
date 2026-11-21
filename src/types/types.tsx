@@ -7,18 +7,8 @@ export interface IUser {
     age?: number | undefined;
     cityId?: number | undefined;
     universityId?:number | undefined;
-    city?: ICity;
-    university?: IUniversity;
-}
-
-export interface ICity {
-    id: number;
-    name: string;
-}
-
-export interface IUniversity {
-    id: number;
-    name: string;
+    city?: string;
+    university?: string;
 }
 
 export interface IPost {
