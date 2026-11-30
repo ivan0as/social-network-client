@@ -43,9 +43,19 @@ export interface IConfirmFriend {
 
 export interface IDialogs {
     id: number;
+    userId?: number;
+    user2Id?: number;
+    user?: IUser;
+    user2?: IUser;
+    messages?: IMessages;
 }
 
 export interface IMessages {
-    id: number;
+    id?: number;
     text: string;
+    img?: string;
+    userId?: number;
+    user2Id?: number;
+    user?: IUser;
+    user2?: IUser;
 }

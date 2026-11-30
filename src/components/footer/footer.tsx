@@ -4,7 +4,7 @@ function Footer() {
     return (
       <footer className={css.footer}>
         <div className={css.footer_content}>
-          <p>Сайт 2023</p>
+          <p>Сайт 2026</p>
         </div>
       </footer>
     );

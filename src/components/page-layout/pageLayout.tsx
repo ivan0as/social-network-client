@@ -5,6 +5,8 @@ import Profile from '../profile/profile'
 import UserSearch from '../user-search/userSearch';
 import FriendsTab from '../friends-tab/friends-tab';
 import Feed from '../feed/feed';
+import Dialogs from '../dialogs/dialogs';
+import Messages from '../messages/messages';
 import css from './pageLayout.module.css';
 
 function PageLayout() {
@@ -54,7 +56,11 @@ function PageLayout() {
                         <button>Новости</button>
                     </Link>
                 </li>
-                <li><button>Мессенджер</button></li>
+                <li>
+                    <Link to={'dialogs'} className={css.link}>
+                        <button>Мессенджер</button>
+                    </Link>
+                </li>
                 <li>
                     <Link to={'friend/friend_list'} className={css.link}>
                         <button>Друзья</button>
@@ -74,6 +80,15 @@ function PageLayout() {
                     <Route path='user_search' element={<UserSearch />} />
                     <Route path='friend/*' element={<FriendsTab />} />
                     <Route path='feed' element={<Feed 
+                        eventListenerScroll={eventListenerScroll} 
+                        increasingPostLimits={increasingPostLimits} 
+                        setFetching={setFetching} 
+                        setMaxLimit={setMaxLimit} 
+                        limit={limit} 
+                        fetching={fetching}
+                    />} />
+                    <Route path='dialogs' element={<Dialogs />} />
+                    <Route path='dialogs/:id' element={<Messages 
                         eventListenerScroll={eventListenerScroll} 
                         increasingPostLimits={increasingPostLimits} 
                         setFetching={setFetching} 

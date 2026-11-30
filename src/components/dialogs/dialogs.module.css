@@ -1,0 +1,97 @@
+.dialogs_list{
+    margin-left: 20px;
+}
+
+.link {
+    color: #000;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.dialog {
+    background-color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 20px;
+    border-radius: 20px;
+    padding: 20px;
+    
+}
+
+.dialog:hover {
+    background-color: #D3D3D3;
+}
+
+.dialog:hover .info_dialog {
+    color: #000;
+}
+
+.info_dialog {
+    display: flex;
+    align-items: flex-start;
+    color: #fff;
+    width: 100%;
+    min-width: 0;
+}
+
+.info_dialog p {
+    margin: 0;
+    font-size: 25px;
+    margin-left: 10px;
+}
+
+.avatar_img {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.buttons button {
+    padding: 8px;
+    font-size: 18px;
+    background-color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.buttons button:hover {
+    background-color: #D3D3D3;
+}
+
+.not_dialog {
+    font-size: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 130px - 120px - 58px);
+}
+
+.info_message_name {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.info_message_name .info_message {
+    margin-top: 60px;
+    padding: 10px;
+    background-color: #FFF;
+    color: #000;
+    border-radius: 20px;
+
+    width: 95%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
