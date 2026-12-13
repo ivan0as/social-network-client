@@ -35,7 +35,7 @@ function Dialogs() {
         }).catch(error => {
             alert(error.response.data.message)
         })
-    }, [])
+    }, [token])
 
     return (
         <div className={css.dialogs_list}>

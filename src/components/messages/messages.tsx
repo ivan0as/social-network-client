@@ -9,12 +9,12 @@ import css from './messages.module.css';
 function Messages(props) {
 
     const { 
-        eventListenerScroll, 
-        increasingPostLimits,
-        setFetching,
-        setMaxLimit,
-        limit,
-        fetching
+        // eventListenerScroll, 
+        // increasingPostLimits,
+        // setFetching,
+        // setMaxLimit,
+        // limit,
+        // fetching
     } = props
 
     const {

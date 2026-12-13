@@ -34,7 +34,7 @@ function ConfirmFriend() {
     }).catch(error => {
       alert(error.response.data.message)
     })
-  }, [])
+  }, [token])
 
   const confirmApplication = (id, index) => {
     const method = 'post'
