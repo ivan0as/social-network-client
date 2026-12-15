@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
 import { UserContext } from '../../context';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { request } from '../../requests';
 import { IUser, IPost } from '../../types/types';
 import { URL_IMG } from '../../config';
@@ -178,7 +178,12 @@ function Profile(props) {
                     </div>
                 </div>
                 {profile?.id !== user.id && (
-                    <button className={css.btn_friend} onClick={friendRequest}>Добавить в друзья</button>
+                    <div className={css.btns}>
+                        <button className={css.btn_friend} onClick={friendRequest}>Добавить в друзья</button>
+                        <Link to={`/dialogs/${profile?.id}`} className={css.link}>
+                            <button className={css.btn_message}>Написать сообщение</button>
+                        </Link>
+                    </div>
                 )}
             </div>
             {profile?.id === user.id &&(
