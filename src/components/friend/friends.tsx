@@ -4,9 +4,12 @@ import { UserContext } from '../../context';
 import { request } from '../../requests';
 import { IFriends } from '../../types/types';
 import { URL_IMG } from '../../config';
+import { useTranslation } from 'react-i18next';
 import css from './friends.module.css'
 
 function Friends() {
+
+  const { t } = useTranslation();
 
   const {
     user,
@@ -72,24 +75,24 @@ function Friends() {
                       <div className={css.friend}>
                         <Link to={`/user/${friend.user2?.id}`} className={css.link}>
                           <div className={css.info_friend}>
-                            <img src={URL_IMG + friend.user2?.img} alt="Аватарка" className={css.avatar_img}/>
+                            <img src={URL_IMG + friend.user2?.img} alt={t('profile.picture')} className={css.avatar_img}/>
                             <p>{friend.user2?.name}</p>
                           </div>
                         </Link>
                         <div className={css.buttons}>
-                          <button onClick={() => deleteFriend(friend.id, i)}>Удалить</button>
+                          <button onClick={() => deleteFriend(friend.id, i)}>{t('friends.delete')}</button>
                         </div>
                       </div>
                     :
                       <div className={css.friend}>
                         <Link to={`/user/${friend.user?.id}`} className={css.link}>
                           <div className={css.info_friend}>
-                            <img src={URL_IMG + friend?.user?.img} alt="Аватарка" className={css.avatar_img}/>
+                            <img src={URL_IMG + friend?.user?.img} alt={t('profile.picture')} className={css.avatar_img}/>
                             <p>{friend.user?.name}</p>
                           </div>
                         </Link>
                         <div className={css.buttons}>
-                          <button onClick={() => deleteFriend(friend.id, i)}>Удалить</button>
+                          <button onClick={() => deleteFriend(friend.id, i)}>{t('friends.delete')}</button>
                         </div>
                       </div>
                   }

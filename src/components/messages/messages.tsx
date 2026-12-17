@@ -4,9 +4,12 @@ import { IMessages, IUser } from '../../types/types';
 import { request } from '../../requests';
 import { useParams, Link } from 'react-router-dom';
 import { URL_IMG } from '../../config';
+import { useTranslation } from 'react-i18next';
 import css from './messages.module.css';
 
 function Messages(props) {
+
+    const { t } = useTranslation();
 
     const { 
         // eventListenerScroll, 
@@ -147,12 +150,12 @@ function Messages(props) {
         <div className={css.dialog}>
             <div className={css.dialog_header}>
                 <Link to={'/dialogs'} className={`${css.link} ${css.back_button}`}>
-                    <button>Назад</button>
+                    <button>{t('messages.back')}</button>
                 </Link>
                 <Link to={`/user/${id}`} className={css.link}>
                     <div className={css.dialog_header_info}>
                         <p>{companion?.name}</p>
-                        <img src={URL_IMG + companion?.img} alt="Аватарка" className={css.avatar_img} />
+                        <img src={URL_IMG + companion?.img} alt={t('profile.picture')} className={css.avatar_img} />
                     </div>
                 </Link>
             </div>
@@ -175,10 +178,10 @@ function Messages(props) {
                     value={sendingMessage?.text} 
                     ref={textareaRef} 
                     onChange={handleChange} 
-                    placeholder='Введите сообщение...'
+                    placeholder={t('messages.write_message')}
                     onKeyDown={handleKeyDown}
                     ></textarea>
-                <button type='submit'>Отправить</button>
+                <button type='submit'>{t('messages.send')}</button>
             </form>
         </div>
     )

@@ -17,7 +17,9 @@
 }
 
 .name_site {
-    margin: 20px 0;
+    margin: 50px 0;
+    margin-right: 20px;
+    font-size: 25px;
 }
 
 .header_authorization {

@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import { UserContext } from '../../context';
 import { Routes, Route, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Profile from '../profile/profile'
 import UserSearch from '../user-search/userSearch';
 import FriendsTab from '../friends-tab/friends-tab';
@@ -10,6 +11,8 @@ import Messages from '../messages/messages';
 import css from './pageLayout.module.css';
 
 function PageLayout() {
+
+    const { t } = useTranslation();
 
     const {
         user,
@@ -48,22 +51,22 @@ function PageLayout() {
             <ul className={css.side_bar}>
                 <li>
                     <Link to={`user/${user.id}`} className={css.link}>
-                        <button>Моя страница</button>
+                        <button>{t('navigation.home')}</button>
                     </Link>
                 </li>
                 <li>
                     <Link to={'feed'}>
-                        <button>Новости</button>
+                        <button>{t('navigation.feed')}</button>
                     </Link>
                 </li>
                 <li>
                     <Link to={'dialogs'} className={css.link}>
-                        <button>Мессенджер</button>
+                        <button>{t('navigation.messages')}</button>
                     </Link>
                 </li>
                 <li>
                     <Link to={'friend/friend_list'} className={css.link}>
-                        <button>Друзья</button>
+                        <button>{t('navigation.friends')}</button>
                     </Link>
                 </li>
             </ul>

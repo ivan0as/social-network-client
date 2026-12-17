@@ -1,0 +1,44 @@
+{
+    "navigation": {
+        "home": "My page",
+        "feed": "News Feed",
+        "messages": "Dialogs",
+        "friends": "Friends"
+    },
+    "friends": {
+        "friends": "Friends",
+        "requests": "Requests",
+        "confirm": "Confirm",
+        "delete": "Delete"
+    },
+    "posts": {
+        "post": "Post",
+        "create": "Create Post",
+        "file": "Choose File",
+        "picture": "Post Picture"
+    },
+    "profile": {
+        "age": "Age",
+        "city": "City",
+        "university": "University",
+        "picture": "Profile Picture",
+        "dialog": "Write a message",
+        "friend_request": "Send Friend Request"
+    },
+    "messages": {
+        "back": "Back",
+        "write_message": "Write a message...",
+        "send": "Send"
+    },
+    "profile_menu": {
+        "settings": "Settings",
+        "logout": "Logout"
+    },
+    "search": {
+        "placeholder": "Enter name...",
+        "search": "Search"
+    },
+    "logo": {
+        "title": "Social Network"
+    }
+}

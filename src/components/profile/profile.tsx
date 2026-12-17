@@ -4,10 +4,13 @@ import { Link, useParams } from 'react-router-dom';
 import { request } from '../../requests';
 import { IUser, IPost } from '../../types/types';
 import { URL_IMG } from '../../config';
+import { useTranslation } from 'react-i18next';
 import Posts from '../posts/posts';
 import css from './profile.module.css';
 
 function Profile(props) {
+
+    const { t } = useTranslation();
 
     const { 
         eventListenerScroll, 
@@ -165,32 +168,32 @@ function Profile(props) {
         <div className={css.profile}>
             <div className={css.profile_header}>
                 <div className={css.info_profile}>
-                    <img src={URL_IMG + profile?.img} alt="Аватарка" className={css.avatar_img}/>
+                    <img src={URL_IMG + profile?.img} alt={t('profile.picture')} className={css.avatar_img}/>
                     <div className={css.text_info_profile}>
                         <div className={css.names}>
                             <p>{profile?.name}</p>
-                            <p>Возраст: {profile?.age}</p>
+                            <p>{t('profile.age')}: {profile?.age}</p>
                         </div>
                         <div className={css.additional_info}>
-                            <p>Город: {profile?.city}</p>
-                            <p>Университет: {profile?.university}</p>
+                            <p>{t('profile.city')}: {profile?.city}</p>
+                            <p>{t('profile.university')}: {profile?.university}</p>
                         </div>
                     </div>
                 </div>
                 {profile?.id !== user.id && (
                     <div className={css.btns}>
-                        <button className={css.btn_friend} onClick={friendRequest}>Добавить в друзья</button>
+                        <button className={css.btn_friend} onClick={friendRequest}>{t('profile.friend_request')}</button>
                         <Link to={`/dialogs/${profile?.id}`} className={css.link}>
-                            <button className={css.btn_message}>Написать сообщение</button>
+                            <button className={css.btn_message}>{t('profile.dialog')}</button>
                         </Link>
                     </div>
                 )}
             </div>
             {profile?.id === user.id &&(
                 <form className={css.form_add_post} onSubmit={handleSubmit}>
-                    <label className={css.label_textarea}>Пост<textarea  name={'text'} value={addPost?.text} onChange={handleChange}/></label>
-                    <label className={css.input_file}><input type="file" accept="image/*" name={'img'} onChange={selectFile}/><span>Выберите файл</span></label>
-                    <button className={css.btn_add_post} type='submit'>Отправить</button>
+                    <label className={css.label_textarea}>{t('posts.post')}<textarea  name={'text'} value={addPost?.text} onChange={handleChange}/></label>
+                    <label className={css.input_file}><input type="file" accept="image/*" name={'img'} onChange={selectFile}/><span>{t('posts.create')}</span></label>
+                    <button className={css.btn_add_post} type='submit'>{t('posts.create')}</button>
                 </form>
             )}
             <div className={css.posts}>

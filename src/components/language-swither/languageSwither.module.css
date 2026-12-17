@@ -1,0 +1,9 @@
+.languageSwither {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 5px;
+  height: 48px;
+  margin-top: 50px;
+  cursor: pointer;
+}

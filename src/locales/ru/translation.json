@@ -1,0 +1,44 @@
+{
+    "navigation": {
+        "home": "Моя страница",
+        "feed": "Новости",
+        "messages": "Диалоги",
+        "friends": "Друзья"
+    },
+    "friends": {
+        "friends": "Друзья",
+        "requests": "Заявки",
+        "confirm": "Подтвердить",
+        "delete": "Удалить"
+    },
+    "posts": {
+        "post": "Пост",
+        "create": "Создать публикацию",
+        "file": "Выберете файл",
+        "picture": "Картинка поста"
+    },
+    "profile": {
+        "age": "Возраст",
+        "city": "Город",
+        "university": "Университет",
+        "picture": "Фото профиля",
+        "dialog": "Написать сообщение",
+        "friend_request": "Добавить в друзья"
+    },
+    "messages": {
+        "back": "Назад",
+        "write_message": "Введите сообщение...",
+        "send": "Отправить"
+    },
+    "profile_menu": {
+        "settings": "Настройки",
+        "logout": "Выйти"
+    },
+    "search": {
+        "placeholder": "Введите имя...",
+        "search": "Поиск"
+    },
+    "logo": {
+        "title": "Социальная сеть"
+    }
+}

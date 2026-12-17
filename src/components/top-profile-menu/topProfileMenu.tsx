@@ -1,9 +1,12 @@
 import { useContext, useRef } from 'react';
 import { UserContext } from '../../context';
 import { useOutsideAlerter } from '../../utils';
+import { useTranslation } from 'react-i18next';
 import css from './topProfileMenu.module.css';
 
 function TopProfileMenu(props) {
+
+  const { t } = useTranslation();
 
   const {formVisible, setFormVisible, menuBurgerButton, catalogMenuSwitch} = props
 
@@ -30,8 +33,8 @@ function TopProfileMenu(props) {
     <div className={css.top_profile_menu} ref={menuBurger}>
         <ul>
             <li><p>{user.name}</p></li>
-            <li><button>Настройки</button></li>
-            <li><button onClick={exit}>Выход</button></li>
+            <li><button>{t('profile_menu.settings')}</button></li>
+            <li><button onClick={exit}>{t('profile_menu.logout')}</button></li>
         </ul>
     </div>
   );

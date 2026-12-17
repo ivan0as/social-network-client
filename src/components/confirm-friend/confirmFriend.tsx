@@ -4,9 +4,12 @@ import { UserContext } from '../../context';
 import { request } from '../../requests';
 import { IConfirmFriend } from '../../types/types';
 import { URL_IMG } from '../../config';
+import { useTranslation } from 'react-i18next';
 import css from './confirmFriend.module.css'
 
 function ConfirmFriend() {
+
+  const { t } = useTranslation();
 
   const {
     token,
@@ -90,13 +93,13 @@ function ConfirmFriend() {
                 <div className={css.confirm_friend} key={confirmFriend.id}>
                   <Link to={`/user/${confirmFriend.user?.id}`} className={css.link}>
                     <div className={css.info_confirm_friend}>
-                      <img src={URL_IMG + confirmFriend?.user?.img} alt="Аватарка" className={css.avatar_img}/>
+                      <img src={URL_IMG + confirmFriend?.user?.img} alt={t('profile.picture')} className={css.avatar_img}/>
                       <p>{confirmFriend.user?.name}</p>
                     </div>
                   </Link>
                   <div className={css.buttons}>
-                    <button onClick={() => confirmApplication(confirmFriend.id, i)}>Подтвердить</button>
-                    <button onClick={() => deleteApplication(confirmFriend.id, i)}>Удалить</button>
+                    <button onClick={() => confirmApplication(confirmFriend.id, i)}>{t('friends.confirm')}</button>
+                    <button onClick={() => deleteApplication(confirmFriend.id, i)}>{t('friends.delete')}</button>
                   </div>
                 </div>
               )
